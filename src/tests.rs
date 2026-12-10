@@ -10,7 +10,8 @@ fn it_names_each_requirement_once_cites_it_and_judges_nothing() {
 
 #[test]
 fn the_approved_products_are_the_councils_and_closed_outside_xmip() {
-    let probed = Composed::of(LOCATIONS).probed_with(Box::new(Euci));
+    let composed = Composed::of(LOCATIONS);
+    let probed = composed.probed_with(&Euci);
     let approved = &probed
         .requirement("Approved cryptography")
         .expect("asked")
@@ -28,7 +29,8 @@ fn the_approved_products_are_the_councils_and_closed_outside_xmip() {
 
 #[test]
 fn what_xmip_records_and_sends_is_evidence() {
-    let probed = Composed::of(LOCATIONS).probed_with(Box::new(Euci));
+    let composed = Composed::of(LOCATIONS);
+    let probed = composed.probed_with(&Euci);
     let evidence: Vec<&str> = probed
         .rows()
         .filter(|row| row.state == State::Evidence)

@@ -29,6 +29,7 @@ use report_exposure::{Exposure, Reach};
 use report_safeguard::{ApprovedCryptography, Audited, Backup, Duty};
 
 /// EU classified information.
+#[derive(Clone, Copy, Debug)]
 pub struct Euci;
 
 const REQUIREMENTS: &[&dyn Requirement] = &[
